@@ -55,4 +55,14 @@ db.products.find(
 ).sort({ rating: 1 });
 ```
 
-roducts.json`, because the Q6 PDF screenshot showed 1 document (`Raw Forest Honey 500g`) while the written note also referenced `KoraWear`.
+# `results/` — Validation & Query Outputs
+
+## Purpose
+Stored the exported outputs, logs, and screenshots generated from the scripts in `queries/`.
+
+## Subfolders
+* **`cleaned/`** — Saved output logs, validation summaries, and before/after counts produced by `queries/cleaning/` (7 integrity checks; 40 docs intact, 0 errors).
+* **`query/`** — Saved JSON, CSV, and screenshot outputs produced by `queries/query_result/` (Task 5 analytical queries Q1–Q6).
+
+## Verification Done
+Outputs saved here were checked against the source JSON files in `data/` and the documented counts recorded in `assignment1/README.md`.
