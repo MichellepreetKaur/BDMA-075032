@@ -1,0 +1,41 @@
+QUERY 1: OVERALL EMPLOYEE ATTRITION (Establish the percentage of employees leaving.)
+ {
+    totalEmployees: 1470,
+    status: 'Yes',
+    employees: 237,
+    percentage: 16.12
+  },
+  {
+    totalEmployees: 1470,
+    status: 'No',
+    employees: 1233,
+    percentage: 83.88
+  }
+
+QUERY 2: JOB SATISFACTION VS ATTRITION(Does low job satisfaction correspond to higher attrition?)
+{
+    totalEmployees: 289,
+    employeesLeft: 66,
+    satisfactionScore: 1,
+    attritionRate: 22.84
+  },
+  {
+    totalEmployees: 280,
+    employeesLeft: 46,
+    satisfactionScore: 2,
+    attritionRate: 16.43
+  },
+  {
+    totalEmployees: 442,
+    employeesLeft: 73,
+    satisfactionScore: 3,
+    attritionRate: 16.52
+  },
+  {
+    totalEmployees: 459,
+    employeesLeft: 52,
+    satisfactionScore: 4,
+    attritionRate: 11.33
+  }
+
+QUERY 3: ENVIRONMENT SATISFACTION VS ATTRITION(Does the work environment influence retention?)
