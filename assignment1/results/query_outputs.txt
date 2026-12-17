@@ -1,0 +1,256 @@
+Q1.Open / Undelivered Orders
+
+{
+  count: 3,
+  total_open_value_inr: 8845,
+  orders: [
+    {
+      _id: 'ORD-1015',
+      customer_id: 'C108',
+      order_date: 2026-12-03T10:15:00.000Z,
+      status: 'Shipped',
+      total_amount: 3348,
+      days_open: Long('14')
+    },
+    {
+      _id: 'ORD-1016',
+      customer_id: 'C101',
+      order_date: 2026-12-08T19:30:00.000Z,
+      status: 'Shipped',
+      total_amount: 3598,
+      days_open: Long('9')
+    },
+    {
+      _id: 'ORD-1017',
+      customer_id: 'C103',
+      order_date: 2026-12-12T14:40:00.000Z,
+      status: 'Processing',
+      total_amount: 1899,
+      days_open: Long('5')
+    }
+  ]
+}
+
+ Q2: Active Low-Stock Products (stock_qty < 15)
+{
+  count: 2,
+  products: [
+    {
+      _id: 'P202',
+      sku: 'ELEC-002',
+      name: '20000mAh Power Bank',
+      brand: 'VoltEdge',
+      unit_price: 1799,
+      cost_price: 1100,
+      stock_qty: 8,
+      unit_profit_inr: 699
+    },
+    {
+      _id: 'P206',
+      sku: 'APPR-003',
+      name: 'Lightweight Hooded Jacket',
+      brand: 'NorthThread',
+      unit_price: 2999,
+      cost_price: 1650,
+      stock_qty: 11,
+      unit_profit_inr: 1349
+    }
+  ]
+}
+Q3: Products Holding >= INR 25,000 in Inventory Cost
+{
+  count: 4,
+  total_tied_up_capital_inr: 147830,
+  products: [
+    {
+      _id: 'P201',
+      name: 'Wireless Earbuds Pro',
+      category: 'Electronics',
+      cost_price: 1550,
+      stock_qty: 42,
+      inventory_value_inr: 65100
+    },
+    {
+      _id: 'P204',
+      name: 'Cotton Crew T-Shirt',
+      category: 'Apparel',
+      cost_price: 310,
+      stock_qty: 95,
+      inventory_value_inr: 29450
+    },
+    {
+      _id: 'P207',
+      name: 'Insulated Steel Flask 1L',
+      category: 'Home & Kitchen',
+      cost_price: 430,
+      stock_qty: 64,
+      inventory_value_inr: 27520
+    },
+    {
+      _id: 'P205',
+      name: 'Slim Fit Chino Trousers',
+      category: 'Apparel',
+      cost_price: 920,
+      stock_qty: 28,
+      inventory_value_inr: 25760
+    }
+  ]
+}
+Q4: Active Products with Profit Margin < 40%
+{
+  count: 3,
+  products: [
+    {
+      _id: 'P201',
+      name: 'Wireless Earbuds Pro',
+      brand: 'VoltEdge',
+      unit_price: 2499,
+      cost_price: 1550,
+      margin_pct: 38
+    },
+    {
+      _id: 'P211',
+      name: 'Cold-Pressed Olive Oil 1L',
+      brand: 'PureHarvest',
+      unit_price: 1099,
+      cost_price: 680,
+      margin_pct: 38.1
+    },
+    {
+      _id: 'P202',
+      name: '20000mAh Power Bank',
+      brand: 'VoltEdge',
+      unit_price: 1799,
+      cost_price: 1100,
+      margin_pct: 38.9
+    }
+  ]
+}
+Q5: Coupon Orders — Discount vs. Shipping Fee
+{
+  coupon_orders_count: 8,
+  by_coupon: [
+    {
+      _id: 'SAVE200',
+      order_count: 4,
+      total_discount_inr: 800,
+      total_shipping_inr: 0
+    },
+    {
+      _id: 'FESTIVE10',
+      order_count: 2,
+      total_discount_inr: 800,
+      total_shipping_inr: 0
+    },
+    {
+      _id: 'WELCOME100',
+      order_count: 2,
+      total_discount_inr: 200,
+      total_shipping_inr: 99
+    }
+  ],
+  orders: [
+    {
+      _id: 'ORD-1007',
+      order_date: 2026-10-15T18:20:00.000Z,
+      channel: 'In-Store',
+      subtotal: 5196,
+      discount_amount: 500,
+      shipping_fee: 0,
+      total_amount: 4696,
+      coupon_code: 'FESTIVE10',
+      net_savings_after_shipping_inr: 500
+    },
+    {
+      _id: 'ORD-1005',
+      order_date: 2026-10-03T10:30:00.000Z,
+      channel: 'Online',
+      subtotal: 2999,
+      discount_amount: 300,
+      shipping_fee: 0,
+      total_amount: 2699,
+      coupon_code: 'FESTIVE10',
+      net_savings_after_shipping_inr: 300
+    },
+    {
+      _id: 'ORD-1004',
+      order_date: 2026-09-25T19:05:00.000Z,
+      channel: 'Online',
+      subtotal: 3398,
+      discount_amount: 200,
+      shipping_fee: 0,
+      total_amount: 3198,
+      coupon_code: 'SAVE200',
+      net_savings_after_shipping_inr: 200
+    },
+    {
+      _id: 'ORD-1010',
+      order_date: 2026-11-02T09:40:00.000Z,
+      channel: 'Online',
+      subtotal: 6797,
+      discount_amount: 200,
+      shipping_fee: 0,
+      total_amount: 6597,
+      coupon_code: 'SAVE200',
+      net_savings_after_shipping_inr: 200
+    },
+    {
+      _id: 'ORD-1012',
+      order_date: 2026-11-14T17:10:00.000Z,
+      channel: 'Online',
+      subtotal: 3298,
+      discount_amount: 200,
+      shipping_fee: 0,
+      total_amount: 3098,
+      coupon_code: 'SAVE200',
+      net_savings_after_shipping_inr: 200
+    },
+    {
+      _id: 'ORD-1015',
+      order_date: 2026-12-03T10:15:00.000Z,
+      channel: 'Online',
+      subtotal: 3548,
+      discount_amount: 200,
+      shipping_fee: 0,
+      total_amount: 3348,
+      coupon_code: 'SAVE200',
+      net_savings_after_shipping_inr: 200
+    },
+    {
+      _id: 'ORD-1002',
+      order_date: 2026-09-10T16:45:00.000Z,
+      channel: 'Online',
+      subtotal: 1398,
+      discount_amount: 100,
+      shipping_fee: 99,
+      total_amount: 1397,
+      coupon_code: 'WELCOME100',
+      net_savings_after_shipping_inr: 1
+    },
+    {
+      _id: 'ORD-1014',
+      order_date: 2026-11-29T16:05:00.000Z,
+      channel: 'Online',
+      subtotal: 1598,
+      discount_amount: 100,
+      shipping_fee: 0,
+      total_amount: 1498,
+      coupon_code: 'WELCOME100',
+      net_savings_after_shipping_inr: 100
+    }
+  ]
+}
+ Q6: Active Products with Rating < 4.0
+{
+  count: 1,
+  products: [
+    {
+      _id: 'P212',
+      name: 'Raw Forest Honey 500g',
+      category: 'Groceries',
+      brand: 'MeadowJar',
+      stock_qty: 53,
+      rating: 3.9
+    }
+  ]
+}
