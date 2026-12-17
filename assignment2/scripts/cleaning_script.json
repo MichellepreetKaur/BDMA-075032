@@ -1,0 +1,34 @@
+
+[
+  {
+    "$group": {
+      "_id": null,
+      "total_records": { "$sum": 1 },
+      "missing_Age": {
+        "$sum": {
+          "$cond": [{ "$eq": ["$Age", null] }, 1, 0]
+        }
+      },
+      "missing_Attrition": {
+        "$sum": {
+          "$cond": [{ "$eq": ["$Attrition", null] }, 1, 0]
+        }
+      },
+      "missing_JobRole": {
+        "$sum": {
+          "$cond": [{ "$eq": ["$JobRole", null] }, 1, 0]
+        }
+      },
+      "missing_MonthlyIncome": {
+        "$sum": {
+          "$cond": [{ "$eq": ["$MonthlyIncome", null] }, 1, 0]
+        }
+      },
+      "missing_Department": {
+        "$sum": {
+          "$cond": [{ "$eq": ["$Department", null] }, 1, 0]
+        }
+      }
+    }
+  }
+]
