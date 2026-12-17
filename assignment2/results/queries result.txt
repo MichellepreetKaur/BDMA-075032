@@ -276,3 +276,74 @@ QUERY 10: PROMOTION HISTORY VS ATTRITION(Are employees waiting longer for promot
     avgJobSatisfaction: 2.64
   }
 ]
+
+QUERY 11: EMPLOYEE DISENGAGEMENT
+{
+    totalEmployees: 180,
+    employeesLeft: 49,
+    employeeGroup: 'Low Satisfaction AND Low Involvement',
+    attritionRate: 27.22,
+    avgJobSatisfaction: 1.51,
+    avgJobInvolvement: 1.87
+  },
+  {
+    totalEmployees: 1290,
+    employeesLeft: 188,
+    employeeGroup: 'Other Employees',
+    attritionRate: 14.57,
+    avgJobSatisfaction: 2.9,
+    avgJobInvolvement: 2.85
+  }
+]
+
+QUERY 12: WORK PRESSURE AND EMPLOYEE WELL-BEING
+{
+    totalEmployees: 126,
+    employeesLeft: 42,
+    employeeGroup: 'Overtime AND Poor Work-Life Balance',
+    attritionRate: 33.33,
+    avgWorkLifeBalance: 1.83
+  },
+  {
+    totalEmployees: 1344,
+    employeesLeft: 195,
+    employeeGroup: 'Other Employees',
+    attritionRate: 14.51,
+    avgWorkLifeBalance: 2.85
+  }
+]
+
+{
+    totalEmployees: 126,
+    employeesLeft: 42,
+    employeeGroup: 'Overtime AND Poor Work-Life Balance',
+    attritionRate: 33.33,
+    avgWorkLifeBalance: 1.83
+  },
+  {
+    totalEmployees: 1344,
+    employeesLeft: 195,
+    employeeGroup: 'Other Employees',
+    attritionRate: 14.51,
+    avgWorkLifeBalance: 2.85
+  }
+]
+
+QUERY 13: UNSATISFACTORY WORKPLACE EXPERIENCE
+ {
+    totalEmployees: 230,
+    employeesLeft: 50,
+    employeeGroup: 'Low Environment AND Relationship Satisfaction',
+    attritionRate: 21.74,
+    avgEnvironmentSatisfaction: 1.52,
+    avgRelationshipSatisfaction: 1.5
+  },
+  {
+    totalEmployees: 1240,
+    employeesLeft: 187,
+    employeeGroup: 'Other Employees',
+    attritionRate: 15.08,
+    avgEnvironmentSatisfaction: 2.94,
+    avgRelationshipSatisfaction: 2.94
+  }
+]
