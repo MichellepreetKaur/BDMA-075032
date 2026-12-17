@@ -1,0 +1,308 @@
+[{
+  "_id": "P201",
+  "sku": "ELEC-001",
+  "name": "Wireless Earbuds Pro",
+  "category": "Electronics",
+  "brand": "VoltEdge",
+  "unit_price": 2499,
+  "cost_price": 1550,
+  "stock_qty": 42,
+  "rating": 4.5,
+  "is_active": true,
+  "tags": [
+    "bestseller",
+    "wireless",
+    "audio"
+  ],
+  "specs": {
+    "color": "Matte Black",
+    "warranty_months": 12
+  },
+  "created_at": {
+    "$date": "2025-06-10T10:00:00Z"
+  },
+  "data_source": "synthetic"
+},
+{
+  "_id": "P202",
+  "sku": "ELEC-002",
+  "name": "20000mAh Power Bank",
+  "category": "Electronics",
+  "brand": "VoltEdge",
+  "unit_price": 1799,
+  "cost_price": 1100,
+  "stock_qty": 8,
+  "rating": 4.3,
+  "is_active": true,
+  "tags": [
+    "travel",
+    "fast-charge",
+    "low-stock"
+  ],
+  "specs": {
+    "color": "Slate Grey",
+    "warranty_months": 12
+  },
+  "created_at": {
+    "$date": "2025-07-02T10:00:00Z"
+  },
+  "data_source": "synthetic"
+},
+{
+  "_id": "P203",
+  "sku": "ELEC-003",
+  "name": "USB-C Fast Charger 65W",
+  "category": "Electronics",
+  "brand": "ChargeGrid",
+  "unit_price": 1299,
+  "cost_price": 720,
+  "stock_qty": 0,
+  "rating": 4.1,
+  "is_active": false,
+  "tags": [
+    "discontinued",
+    "charger"
+  ],
+  "specs": {
+    "color": "White",
+    "warranty_months": 6
+  },
+  "created_at": {
+    "$date": "2024-09-14T10:00:00Z"
+  },
+  "data_source": "synthetic"
+},
+{
+  "_id": "P204",
+  "sku": "APPR-001",
+  "name": "Cotton Crew T-Shirt",
+  "category": "Apparel",
+  "brand": "KoraWear",
+  "unit_price": 699,
+  "cost_price": 310,
+  "stock_qty": 95,
+  "rating": 4.4,
+  "is_active": true,
+  "tags": [
+    "everyday",
+    "cotton",
+    "bestseller"
+  ],
+  "specs": {
+    "material": "100% Cotton",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  "created_at": {
+    "$date": "2025-08-01T10:00:00Z"
+  },
+  "data_source": "synthetic"
+},
+{
+  "_id": "P205",
+  "sku": "APPR-002",
+  "name": "Slim Fit Chino Trousers",
+  "category": "Apparel",
+  "brand": "KoraWear",
+  "unit_price": 1899,
+  "cost_price": 920,
+  "stock_qty": 28,
+  "rating": 4.2,
+  "is_active": true,
+  "tags": [
+    "workwear",
+    "cotton-stretch"
+  ],
+  "specs": {
+    "material": "Cotton Elastane",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ]
+  },
+  "created_at": {
+    "$date": "2025-08-18T10:00:00Z"
+  },
+  "data_source": "synthetic"
+},
+{
+  "_id": "P206",
+  "sku": "APPR-003",
+  "name": "Lightweight Hooded Jacket",
+  "category": "Apparel",
+  "brand": "NorthThread",
+  "unit_price": 2999,
+  "cost_price": 1650,
+  "stock_qty": 11,
+  "rating": 4.7,
+  "is_active": true,
+  "tags": [
+    "winter",
+    "outerwear",
+    "low-stock"
+  ],
+  "specs": {
+    "material": "Water-Resistant Nylon",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  "created_at": {
+    "$date": "2026-01-25T10:00:00Z"
+  },
+  "data_source": "synthetic"
+},
+{
+  "_id": "P207",
+  "sku": "HOME-001",
+  "name": "Insulated Steel Flask 1L",
+  "category": "Home & Kitchen",
+  "brand": "HearthNest",
+  "unit_price": 899,
+  "cost_price": 430,
+  "stock_qty": 64,
+  "rating": 4.6,
+  "is_active": true,
+  "tags": [
+    "eco",
+    "travel",
+    "bestseller"
+  ],
+  "specs": {
+    "material": "Stainless Steel",
+    "capacity_ml": 1000
+  },
+  "created_at": {
+    "$date": "2025-04-05T10:00:00Z"
+  },
+  "data_source": "synthetic"
+},
+{
+  "_id": "P208",
+  "sku": "HOME-002",
+  "name": "Ceramic Coffee Mug Set (4)",
+  "category": "Home & Kitchen",
+  "brand": "HearthNest",
+  "unit_price": 1199,
+  "cost_price": 580,
+  "stock_qty": 35,
+  "rating": 4.8,
+  "is_active": true,
+  "tags": [
+    "gifting",
+    "kitchen"
+  ],
+  "specs": {
+    "material": "Glazed Ceramic",
+    "capacity_ml": 320
+  },
+  "created_at": {
+    "$date": "2025-10-12T10:00:00Z"
+  },
+  "data_source": "synthetic"
+},
+{
+  "_id": "P209",
+  "sku": "HOME-003",
+  "name": "Cast Iron Skillet 26cm",
+  "category": "Home & Kitchen",
+  "brand": "ForgePan",
+  "unit_price": 2199,
+  "cost_price": 1250,
+  "stock_qty": 19,
+  "rating": 4.9,
+  "is_active": true,
+  "tags": [
+    "cookware",
+    "heavy-duty"
+  ],
+  "specs": {
+    "material": "Pre-Seasoned Cast Iron",
+    "diameter_cm": 26
+  },
+  "created_at": {
+    "$date": "2025-11-20T10:00:00Z"
+  },
+  "data_source": "synthetic"
+},
+{
+  "_id": "P210",
+  "sku": "GROC-001",
+  "name": "Arabica Filter Coffee 500g",
+  "category": "Groceries",
+  "brand": "PureHarvest",
+  "unit_price": 549,
+  "cost_price": 290,
+  "stock_qty": 80,
+  "rating": 4.7,
+  "is_active": true,
+  "tags": [
+    "pantry",
+    "bestseller",
+    "coffee"
+  ],
+  "specs": {
+    "weight_g": 500,
+    "shelf_life_days": 270
+  },
+  "created_at": {
+    "$date": "2026-02-10T10:00:00Z"
+  },
+  "data_source": "synthetic"
+},
+{
+  "_id": "P211",
+  "sku": "GROC-002",
+  "name": "Cold-Pressed Olive Oil 1L",
+  "category": "Groceries",
+  "brand": "PureHarvest",
+  "unit_price": 1099,
+  "cost_price": 680,
+  "stock_qty": 22,
+  "rating": 4.5,
+  "is_active": true,
+  "tags": [
+    "pantry",
+    "organic"
+  ],
+  "specs": {
+    "volume_ml": 1000,
+    "shelf_life_days": 365
+  },
+  "created_at": {
+    "$date": "2026-03-04T10:00:00Z"
+  },
+  "data_source": "synthetic"
+},
+{
+  "_id": "P212",
+  "sku": "GROC-003",
+  "name": "Raw Forest Honey 500g",
+  "category": "Groceries",
+  "brand": "MeadowJar",
+  "unit_price": 449,
+  "cost_price": 220,
+  "stock_qty": 53,
+  "rating": 3.9,
+  "is_active": true,
+  "tags": [
+    "pantry",
+    "natural"
+  ],
+  "specs": {
+    "weight_g": 500,
+    "shelf_life_days": 540
+  },
+  "created_at": {
+    "$date": "2026-03-19T10:00:00Z"
+  },
+  "data_source": "synthetic"
+}]

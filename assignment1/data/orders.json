@@ -1,0 +1,566 @@
+[{
+  "_id": "ORD-1001",
+  "customer_id": "C101",
+  "order_date": {
+    "$date": "2026-09-04T11:20:00Z"
+  },
+  "channel": "Online",
+  "status": "Delivered",
+  "payment_method": "UPI",
+  "items": [
+    {
+      "product_id": "P201",
+      "product_name": "Wireless Earbuds Pro",
+      "category": "Electronics",
+      "quantity": 1,
+      "unit_price": 2499,
+      "line_total": 2499
+    },
+    {
+      "product_id": "P207",
+      "product_name": "Insulated Steel Flask 1L",
+      "category": "Home & Kitchen",
+      "quantity": 2,
+      "unit_price": 899,
+      "line_total": 1798
+    }
+  ],
+  "subtotal": 4297,
+  "discount_amount": 0,
+  "shipping_fee": 0,
+  "total_amount": 4297,
+  "delivery_city": "Delhi",
+  "coupon_code": null,
+  "data_source": "synthetic"
+},
+{
+  "_id": "ORD-1002",
+  "customer_id": "C102",
+  "order_date": {
+    "$date": "2026-09-10T16:45:00Z"
+  },
+  "channel": "Online",
+  "status": "Delivered",
+  "payment_method": "Card",
+  "items": [
+    {
+      "product_id": "P204",
+      "product_name": "Cotton Crew T-Shirt",
+      "category": "Apparel",
+      "quantity": 2,
+      "unit_price": 699,
+      "line_total": 1398
+    }
+  ],
+  "subtotal": 1398,
+  "discount_amount": 100,
+  "shipping_fee": 99,
+  "total_amount": 1397,
+  "delivery_city": "Bengaluru",
+  "coupon_code": "WELCOME100",
+  "data_source": "synthetic"
+},
+{
+  "_id": "ORD-1003",
+  "customer_id": "C103",
+  "order_date": {
+    "$date": "2026-09-18T14:10:00Z"
+  },
+  "channel": "In-Store",
+  "status": "Delivered",
+  "payment_method": "Cash",
+  "items": [
+    {
+      "product_id": "P210",
+      "product_name": "Arabica Filter Coffee 500g",
+      "category": "Groceries",
+      "quantity": 2,
+      "unit_price": 549,
+      "line_total": 1098
+    },
+    {
+      "product_id": "P212",
+      "product_name": "Raw Forest Honey 500g",
+      "category": "Groceries",
+      "quantity": 1,
+      "unit_price": 449,
+      "line_total": 449
+    }
+  ],
+  "subtotal": 1547,
+  "discount_amount": 0,
+  "shipping_fee": 0,
+  "total_amount": 1547,
+  "delivery_city": "Mumbai",
+  "coupon_code": null,
+  "data_source": "synthetic"
+},
+{
+  "_id": "ORD-1004",
+  "customer_id": "C105",
+  "order_date": {
+    "$date": "2026-09-25T19:05:00Z"
+  },
+  "channel": "Online",
+  "status": "Delivered",
+  "payment_method": "NetBanking",
+  "items": [
+    {
+      "product_id": "P209",
+      "product_name": "Cast Iron Skillet 26cm",
+      "category": "Home & Kitchen",
+      "quantity": 1,
+      "unit_price": 2199,
+      "line_total": 2199
+    },
+    {
+      "product_id": "P208",
+      "product_name": "Ceramic Coffee Mug Set (4)",
+      "category": "Home & Kitchen",
+      "quantity": 1,
+      "unit_price": 1199,
+      "line_total": 1199
+    }
+  ],
+  "subtotal": 3398,
+  "discount_amount": 200,
+  "shipping_fee": 0,
+  "total_amount": 3198,
+  "delivery_city": "Hyderabad",
+  "coupon_code": "SAVE200",
+  "data_source": "synthetic"
+},
+{
+  "_id": "ORD-1005",
+  "customer_id": "C104",
+  "order_date": {
+    "$date": "2026-10-03T10:30:00Z"
+  },
+  "channel": "Online",
+  "status": "Delivered",
+  "payment_method": "UPI",
+  "items": [
+    {
+      "product_id": "P206",
+      "product_name": "Lightweight Hooded Jacket",
+      "category": "Apparel",
+      "quantity": 1,
+      "unit_price": 2999,
+      "line_total": 2999
+    }
+  ],
+  "subtotal": 2999,
+  "discount_amount": 300,
+  "shipping_fee": 0,
+  "total_amount": 2699,
+  "delivery_city": "Delhi",
+  "coupon_code": "FESTIVE10",
+  "data_source": "synthetic"
+},
+{
+  "_id": "ORD-1006",
+  "customer_id": "C106",
+  "order_date": {
+    "$date": "2026-10-11T15:50:00Z"
+  },
+  "channel": "Online",
+  "status": "Cancelled",
+  "payment_method": "Card",
+  "items": [
+    {
+      "product_id": "P202",
+      "product_name": "20000mAh Power Bank",
+      "category": "Electronics",
+      "quantity": 1,
+      "unit_price": 1799,
+      "line_total": 1799
+    }
+  ],
+  "subtotal": 1799,
+  "discount_amount": 0,
+  "shipping_fee": 0,
+  "total_amount": 1799,
+  "delivery_city": "Pune",
+  "coupon_code": null,
+  "data_source": "synthetic"
+},
+{
+  "_id": "ORD-1007",
+  "customer_id": "C101",
+  "order_date": {
+    "$date": "2026-10-15T18:20:00Z"
+  },
+  "channel": "In-Store",
+  "status": "Delivered",
+  "payment_method": "Card",
+  "items": [
+    {
+      "product_id": "P205",
+      "product_name": "Slim Fit Chino Trousers",
+      "category": "Apparel",
+      "quantity": 2,
+      "unit_price": 1899,
+      "line_total": 3798
+    },
+    {
+      "product_id": "P204",
+      "product_name": "Cotton Crew T-Shirt",
+      "category": "Apparel",
+      "quantity": 2,
+      "unit_price": 699,
+      "line_total": 1398
+    }
+  ],
+  "subtotal": 5196,
+  "discount_amount": 500,
+  "shipping_fee": 0,
+  "total_amount": 4696,
+  "delivery_city": "Delhi",
+  "coupon_code": "FESTIVE10",
+  "data_source": "synthetic"
+},
+{
+  "_id": "ORD-1008",
+  "customer_id": "C108",
+  "order_date": {
+    "$date": "2026-10-21T12:15:00Z"
+  },
+  "channel": "Online",
+  "status": "Delivered",
+  "payment_method": "UPI",
+  "items": [
+    {
+      "product_id": "P211",
+      "product_name": "Cold-Pressed Olive Oil 1L",
+      "category": "Groceries",
+      "quantity": 1,
+      "unit_price": 1099,
+      "line_total": 1099
+    }
+  ],
+  "subtotal": 1099,
+  "discount_amount": 0,
+  "shipping_fee": 99,
+  "total_amount": 1198,
+  "delivery_city": "Chennai",
+  "coupon_code": null,
+  "data_source": "synthetic"
+},
+{
+  "_id": "ORD-1009",
+  "customer_id": "C107",
+  "order_date": {
+    "$date": "2026-10-28T20:00:00Z"
+  },
+  "channel": "In-Store",
+  "status": "Delivered",
+  "payment_method": "Cash",
+  "items": [
+    {
+      "product_id": "P212",
+      "product_name": "Raw Forest Honey 500g",
+      "category": "Groceries",
+      "quantity": 2,
+      "unit_price": 449,
+      "line_total": 898
+    }
+  ],
+  "subtotal": 898,
+  "discount_amount": 0,
+  "shipping_fee": 0,
+  "total_amount": 898,
+  "delivery_city": "Mumbai",
+  "coupon_code": null,
+  "data_source": "synthetic"
+},
+{
+  "_id": "ORD-1010",
+  "customer_id": "C105",
+  "order_date": {
+    "$date": "2026-11-02T09:40:00Z"
+  },
+  "channel": "Online",
+  "status": "Delivered",
+  "payment_method": "UPI",
+  "items": [
+    {
+      "product_id": "P201",
+      "product_name": "Wireless Earbuds Pro",
+      "category": "Electronics",
+      "quantity": 2,
+      "unit_price": 2499,
+      "line_total": 4998
+    },
+    {
+      "product_id": "P202",
+      "product_name": "20000mAh Power Bank",
+      "category": "Electronics",
+      "quantity": 1,
+      "unit_price": 1799,
+      "line_total": 1799
+    }
+  ],
+  "subtotal": 6797,
+  "discount_amount": 200,
+  "shipping_fee": 0,
+  "total_amount": 6597,
+  "delivery_city": "Hyderabad",
+  "coupon_code": "SAVE200",
+  "data_source": "synthetic"
+},
+{
+  "_id": "ORD-1011",
+  "customer_id": "C109",
+  "order_date": {
+    "$date": "2026-11-08T13:25:00Z"
+  },
+  "channel": "Online",
+  "status": "Delivered",
+  "payment_method": "UPI",
+  "items": [
+    {
+      "product_id": "P207",
+      "product_name": "Insulated Steel Flask 1L",
+      "category": "Home & Kitchen",
+      "quantity": 1,
+      "unit_price": 899,
+      "line_total": 899
+    }
+  ],
+  "subtotal": 899,
+  "discount_amount": 0,
+  "shipping_fee": 99,
+  "total_amount": 998,
+  "delivery_city": "Delhi",
+  "coupon_code": null,
+  "data_source": "synthetic"
+},
+{
+  "_id": "ORD-1012",
+  "customer_id": "C102",
+  "order_date": {
+    "$date": "2026-11-14T17:10:00Z"
+  },
+  "channel": "Online",
+  "status": "Delivered",
+  "payment_method": "NetBanking",
+  "items": [
+    {
+      "product_id": "P209",
+      "product_name": "Cast Iron Skillet 26cm",
+      "category": "Home & Kitchen",
+      "quantity": 1,
+      "unit_price": 2199,
+      "line_total": 2199
+    },
+    {
+      "product_id": "P211",
+      "product_name": "Cold-Pressed Olive Oil 1L",
+      "category": "Groceries",
+      "quantity": 1,
+      "unit_price": 1099,
+      "line_total": 1099
+    }
+  ],
+  "subtotal": 3298,
+  "discount_amount": 200,
+  "shipping_fee": 0,
+  "total_amount": 3098,
+  "delivery_city": "Bengaluru",
+  "coupon_code": "SAVE200",
+  "data_source": "synthetic"
+},
+{
+  "_id": "ORD-1013",
+  "customer_id": "C104",
+  "order_date": {
+    "$date": "2026-11-22T11:55:00Z"
+  },
+  "channel": "In-Store",
+  "status": "Delivered",
+  "payment_method": "Card",
+  "items": [
+    {
+      "product_id": "P208",
+      "product_name": "Ceramic Coffee Mug Set (4)",
+      "category": "Home & Kitchen",
+      "quantity": 2,
+      "unit_price": 1199,
+      "line_total": 2398
+    },
+    {
+      "product_id": "P210",
+      "product_name": "Arabica Filter Coffee 500g",
+      "category": "Groceries",
+      "quantity": 1,
+      "unit_price": 549,
+      "line_total": 549
+    }
+  ],
+  "subtotal": 2947,
+  "discount_amount": 0,
+  "shipping_fee": 0,
+  "total_amount": 2947,
+  "delivery_city": "Delhi",
+  "coupon_code": null,
+  "data_source": "synthetic"
+},
+{
+  "_id": "ORD-1014",
+  "customer_id": "C106",
+  "order_date": {
+    "$date": "2026-11-29T16:05:00Z"
+  },
+  "channel": "Online",
+  "status": "Delivered",
+  "payment_method": "UPI",
+  "items": [
+    {
+      "product_id": "P204",
+      "product_name": "Cotton Crew T-Shirt",
+      "category": "Apparel",
+      "quantity": 1,
+      "unit_price": 699,
+      "line_total": 699
+    },
+    {
+      "product_id": "P207",
+      "product_name": "Insulated Steel Flask 1L",
+      "category": "Home & Kitchen",
+      "quantity": 1,
+      "unit_price": 899,
+      "line_total": 899
+    }
+  ],
+  "subtotal": 1598,
+  "discount_amount": 100,
+  "shipping_fee": 0,
+  "total_amount": 1498,
+  "delivery_city": "Pune",
+  "coupon_code": "WELCOME100",
+  "data_source": "synthetic"
+},
+{
+  "_id": "ORD-1015",
+  "customer_id": "C108",
+  "order_date": {
+    "$date": "2026-12-03T10:15:00Z"
+  },
+  "channel": "Online",
+  "status": "Shipped",
+  "payment_method": "Card",
+  "items": [
+    {
+      "product_id": "P206",
+      "product_name": "Lightweight Hooded Jacket",
+      "category": "Apparel",
+      "quantity": 1,
+      "unit_price": 2999,
+      "line_total": 2999
+    },
+    {
+      "product_id": "P210",
+      "product_name": "Arabica Filter Coffee 500g",
+      "category": "Groceries",
+      "quantity": 1,
+      "unit_price": 549,
+      "line_total": 549
+    }
+  ],
+  "subtotal": 3548,
+  "discount_amount": 200,
+  "shipping_fee": 0,
+  "total_amount": 3348,
+  "delivery_city": "Chennai",
+  "coupon_code": "SAVE200",
+  "data_source": "synthetic"
+},
+{
+  "_id": "ORD-1016",
+  "customer_id": "C101",
+  "order_date": {
+    "$date": "2026-12-08T19:30:00Z"
+  },
+  "channel": "Online",
+  "status": "Shipped",
+  "payment_method": "UPI",
+  "items": [
+    {
+      "product_id": "P202",
+      "product_name": "20000mAh Power Bank",
+      "category": "Electronics",
+      "quantity": 2,
+      "unit_price": 1799,
+      "line_total": 3598
+    }
+  ],
+  "subtotal": 3598,
+  "discount_amount": 0,
+  "shipping_fee": 0,
+  "total_amount": 3598,
+  "delivery_city": "Delhi",
+  "coupon_code": null,
+  "data_source": "synthetic"
+},
+{
+  "_id": "ORD-1017",
+  "customer_id": "C103",
+  "order_date": {
+    "$date": "2026-12-12T14:40:00Z"
+  },
+  "channel": "Online",
+  "status": "Processing",
+  "payment_method": "NetBanking",
+  "items": [
+    {
+      "product_id": "P205",
+      "product_name": "Slim Fit Chino Trousers",
+      "category": "Apparel",
+      "quantity": 1,
+      "unit_price": 1899,
+      "line_total": 1899
+    }
+  ],
+  "subtotal": 1899,
+  "discount_amount": 0,
+  "shipping_fee": 0,
+  "total_amount": 1899,
+  "delivery_city": "Mumbai",
+  "coupon_code": null,
+  "data_source": "synthetic"
+},
+{
+  "_id": "ORD-1018",
+  "customer_id": "C109",
+  "order_date": {
+    "$date": "2026-12-16T18:10:00Z"
+  },
+  "channel": "In-Store",
+  "status": "Delivered",
+  "payment_method": "Cash",
+  "items": [
+    {
+      "product_id": "P210",
+      "product_name": "Arabica Filter Coffee 500g",
+      "category": "Groceries",
+      "quantity": 1,
+      "unit_price": 549,
+      "line_total": 549
+    },
+    {
+      "product_id": "P211",
+      "product_name": "Cold-Pressed Olive Oil 1L",
+      "category": "Groceries",
+      "quantity": 1,
+      "unit_price": 1099,
+      "line_total": 1099
+    }
+  ],
+  "subtotal": 1648,
+  "discount_amount": 0,
+  "shipping_fee": 0,
+  "total_amount": 1648,
+  "delivery_city": "Delhi",
+  "coupon_code": null,
+  "data_source": "synthetic"
+}]

@@ -1,0 +1,180 @@
+[{
+  "_id": "C101",
+  "full_name": "Aarav Sharma",
+  "email": "aarav.sharma@example.com",
+  "phone": "+91-90000-00101",
+  "loyalty_tier": "Platinum",
+  "loyalty_points": 4250,
+  "marketing_opt_in": true,
+  "joined_date": {
+    "$date": "2024-03-15T09:00:00Z"
+  },
+  "address": {
+    "city": "Delhi",
+    "state": "Delhi",
+    "pincode": "110001"
+  },
+  "data_source": "synthetic"
+},
+{
+  "_id": "C102",
+  "full_name": "Meera Nair",
+  "email": "meera.nair@example.com",
+  "phone": "+91-90000-00102",
+  "loyalty_tier": "Gold",
+  "loyalty_points": 2180,
+  "marketing_opt_in": true,
+  "joined_date": {
+    "$date": "2024-07-22T11:30:00Z"
+  },
+  "address": {
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "pincode": "560001"
+  },
+  "data_source": "synthetic"
+},
+{
+  "_id": "C103",
+  "full_name": "Rohan Mehta",
+  "email": "rohan.mehta@example.com",
+  "phone": "+91-90000-00103",
+  "loyalty_tier": "Silver",
+  "loyalty_points": 940,
+  "marketing_opt_in": false,
+  "joined_date": {
+    "$date": "2024-11-08T14:15:00Z"
+  },
+  "address": {
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "pincode": "400001"
+  },
+  "data_source": "synthetic"
+},
+{
+  "_id": "C104",
+  "full_name": "Ananya Verma",
+  "email": "ananya.verma@example.com",
+  "phone": "+91-90000-00104",
+  "loyalty_tier": "Gold",
+  "loyalty_points": 2650,
+  "marketing_opt_in": true,
+  "joined_date": {
+    "$date": "2025-01-19T10:05:00Z"
+  },
+  "address": {
+    "city": "Delhi",
+    "state": "Delhi",
+    "pincode": "110016"
+  },
+  "data_source": "synthetic"
+},
+{
+  "_id": "C105",
+  "full_name": "Vikram Rao",
+  "email": "vikram.rao@example.com",
+  "phone": "+91-90000-00105",
+  "loyalty_tier": "Platinum",
+  "loyalty_points": 5100,
+  "marketing_opt_in": true,
+  "joined_date": {
+    "$date": "2025-02-27T16:40:00Z"
+  },
+  "address": {
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "pincode": "500001"
+  },
+  "data_source": "synthetic"
+},
+{
+  "_id": "C106",
+  "full_name": "Sneha Kulkarni",
+  "email": "sneha.kulkarni@example.com",
+  "phone": "+91-90000-00106",
+  "loyalty_tier": "Silver",
+  "loyalty_points": 1120,
+  "marketing_opt_in": true,
+  "joined_date": {
+    "$date": "2025-05-14T12:20:00Z"
+  },
+  "address": {
+    "city": "Pune",
+    "state": "Maharashtra",
+    "pincode": "411001"
+  },
+  "data_source": "synthetic"
+},
+{
+  "_id": "C107",
+  "full_name": "Kabir Joshi",
+  "email": "kabir.joshi@example.com",
+  "phone": "+91-90000-00107",
+  "loyalty_tier": "Bronze",
+  "loyalty_points": 210,
+  "marketing_opt_in": false,
+  "joined_date": {
+    "$date": "2025-09-03T18:10:00Z"
+  },
+  "address": {
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "pincode": "400050"
+  },
+  "data_source": "synthetic"
+},
+{
+  "_id": "C108",
+  "full_name": "Divya Iyer",
+  "email": "divya.iyer@example.com",
+  "phone": "+91-90000-00108",
+  "loyalty_tier": "Gold",
+  "loyalty_points": 1890,
+  "marketing_opt_in": true,
+  "joined_date": {
+    "$date": "2026-01-11T08:50:00Z"
+  },
+  "address": {
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "pincode": "600001"
+  },
+  "data_source": "synthetic"
+},
+{
+  "_id": "C109",
+  "full_name": "Siddharth Gupta",
+  "email": "siddharth.gupta@example.com",
+  "phone": "+91-90000-00109",
+  "loyalty_tier": "Silver",
+  "loyalty_points": 780,
+  "marketing_opt_in": true,
+  "joined_date": {
+    "$date": "2026-04-06T13:25:00Z"
+  },
+  "address": {
+    "city": "Delhi",
+    "state": "Delhi",
+    "pincode": "110075"
+  },
+  "data_source": "synthetic"
+},
+{
+  "_id": "C110",
+  "full_name": "Priya Menon",
+  "email": "priya.menon@example.com",
+  "phone": "+91-90000-00110",
+  "loyalty_tier": "Bronze",
+  "loyalty_points": 50,
+  "marketing_opt_in": false,
+  "joined_date": {
+    "$date": "2026-08-20T15:00:00Z"
+  },
+  "address": {
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "pincode": "560038"
+  },
+  "data_source": "synthetic"
+}]
