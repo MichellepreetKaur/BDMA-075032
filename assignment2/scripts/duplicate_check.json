@@ -1,0 +1,14 @@
+
+[
+  {
+    "$group": {
+      "_id": "$EmployeeNumber",
+      "count": { "$sum": 1 }
+    }
+  },
+  {
+    "$match": {
+      "count": { "$gt": 1 }
+    }
+  }
+]
