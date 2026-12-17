@@ -1,9 +1,14 @@
-const emp = db.getSiblingDB("sample_mflix").getCollection("cleaned_employees");
+const emp = db.getSiblingDB("sample_mflix")
+              .getCollection("cleaned_employees");
 
-print("TOTAL EMPLOYEES:");
-print(emp.countDocuments({}));
-}
+function showAnalysis(title, pipeline) {
+    print("\n");
+    print("==================================================");
+    print(title);
+    print("==================================================");
 
+    const result = emp.aggregate(pipeline).toArray();
+    printjson(result);
 
 // ======================================================
 // QUERY 1: OVERALL EMPLOYEE ATTRITION
