@@ -381,3 +381,247 @@ print("\n");
 print("==============================================");
 print("ALL 10 BUSINESS ANALYSES COMPLETED SUCCESSFULLY");
 print("==============================================");
+
+
+const emp = db.getSiblingDB("sample_mflix")
+              .getCollection("cleaned_employees");
+
+function showCombinedAnalysis(title, pipeline) {
+    print("\n");
+    print("==================================================");
+    print(title);
+    print("==================================================");
+
+    printjson(emp.aggregate(pipeline).toArray());
+}
+
+
+// ======================================================
+// QUERY 11: EMPLOYEE DISENGAGEMENT
+// Low Job Satisfaction + Low Job Involvement
+// ======================================================
+
+showCombinedAnalysis(
+    "QUERY 11: EMPLOYEE DISENGAGEMENT",
+    [
+        {
+            $project: {
+                Attrition: 1,
+                JobSatisfaction: 1,
+                JobInvolvement: 1,
+                employeeGroup: {
+                    $cond: [
+                        {
+                            $and: [
+                                { $lte: ["$JobSatisfaction", 2] },
+                                { $lte: ["$JobInvolvement", 2] }
+                            ]
+                        },
+                        "Low Satisfaction AND Low Involvement",
+                        "Other Employees"
+                    ]
+                }
+            }
+        },
+        {
+            $group: {
+                _id: "$employeeGroup",
+                totalEmployees: { $sum: 1 },
+                employeesLeft: {
+                    $sum: {
+                        $cond: [
+                            { $eq: ["$Attrition", "Yes"] },
+                            1, 0
+                        ]
+                    }
+                },
+                avgJobSatisfaction: {
+                    $avg: "$JobSatisfaction"
+                },
+                avgJobInvolvement: {
+                    $avg: "$JobInvolvement"
+                }
+            }
+        },
+        {
+            $project: {
+                _id: 0,
+                employeeGroup: "$_id",
+                totalEmployees: 1,
+                employeesLeft: 1,
+                attritionRate: {
+                    $round: [
+                        {
+                            $multiply: [
+                                { $divide: ["$employeesLeft", "$totalEmployees"] },
+                                100
+                            ]
+                        },
+                        2
+                    ]
+                },
+                avgJobSatisfaction: {
+                    $round: ["$avgJobSatisfaction", 2]
+                },
+                avgJobInvolvement: {
+                    $round: ["$avgJobInvolvement", 2]
+                }
+            }
+        },
+        { $sort: { attritionRate: -1 } }
+    ]
+);
+
+
+// ======================================================
+// QUERY 12: WORK PRESSURE AND EMPLOYEE WELL-BEING
+// Overtime + Poor Work-Life Balance
+// ======================================================
+
+showCombinedAnalysis(
+    "QUERY 12: WORK PRESSURE AND EMPLOYEE WELL-BEING",
+    [
+        {
+            $project: {
+                Attrition: 1,
+                OverTime: 1,
+                WorkLifeBalance: 1,
+                employeeGroup: {
+                    $cond: [
+                        {
+                            $and: [
+                                { $eq: ["$OverTime", "Yes"] },
+                                { $lte: ["$WorkLifeBalance", 2] }
+                            ]
+                        },
+                        "Overtime AND Poor Work-Life Balance",
+                        "Other Employees"
+                    ]
+                }
+            }
+        },
+        {
+            $group: {
+                _id: "$employeeGroup",
+                totalEmployees: { $sum: 1 },
+                employeesLeft: {
+                    $sum: {
+                        $cond: [
+                            { $eq: ["$Attrition", "Yes"] },
+                            1, 0
+                        ]
+                    }
+                },
+                avgWorkLifeBalance: {
+                    $avg: "$WorkLifeBalance"
+                }
+            }
+        },
+        {
+            $project: {
+                _id: 0,
+                employeeGroup: "$_id",
+                totalEmployees: 1,
+                employeesLeft: 1,
+                attritionRate: {
+                    $round: [
+                        {
+                            $multiply: [
+                                { $divide: ["$employeesLeft", "$totalEmployees"] },
+                                100
+                            ]
+                        },
+                        2
+                    ]
+                },
+                avgWorkLifeBalance: {
+                    $round: ["$avgWorkLifeBalance", 2]
+                }
+            }
+        },
+        { $sort: { attritionRate: -1 } }
+    ]
+);
+
+
+// ======================================================
+// QUERY 13: UNSATISFACTORY WORKPLACE EXPERIENCE
+// Low Environment Satisfaction + Low Relationship Satisfaction
+// ======================================================
+
+showCombinedAnalysis(
+    "QUERY 13: UNSATISFACTORY WORKPLACE EXPERIENCE",
+    [
+        {
+            $project: {
+                Attrition: 1,
+                EnvironmentSatisfaction: 1,
+                RelationshipSatisfaction: 1,
+                employeeGroup: {
+                    $cond: [
+                        {
+                            $and: [
+                                { $lte: ["$EnvironmentSatisfaction", 2] },
+                                { $lte: ["$RelationshipSatisfaction", 2] }
+                            ]
+                        },
+                        "Low Environment AND Relationship Satisfaction",
+                        "Other Employees"
+                    ]
+                }
+            }
+        },
+        {
+            $group: {
+                _id: "$employeeGroup",
+                totalEmployees: { $sum: 1 },
+                employeesLeft: {
+                    $sum: {
+                        $cond: [
+                            { $eq: ["$Attrition", "Yes"] },
+                            1, 0
+                        ]
+                    }
+                },
+                avgEnvironmentSatisfaction: {
+                    $avg: "$EnvironmentSatisfaction"
+                },
+                avgRelationshipSatisfaction: {
+                    $avg: "$RelationshipSatisfaction"
+                }
+            }
+        },
+        {
+            $project: {
+                _id: 0,
+                employeeGroup: "$_id",
+                totalEmployees: 1,
+                employeesLeft: 1,
+                attritionRate: {
+                    $round: [
+                        {
+                            $multiply: [
+                                { $divide: ["$employeesLeft", "$totalEmployees"] },
+                                100
+                            ]
+                        },
+                        2
+                    ]
+                },
+                avgEnvironmentSatisfaction: {
+                    $round: ["$avgEnvironmentSatisfaction", 2]
+                },
+                avgRelationshipSatisfaction: {
+                    $round: ["$avgRelationshipSatisfaction", 2]
+                }
+            }
+        },
+        { $sort: { attritionRate: -1 } }
+    ]
+);
+
+
+print("\n==============================================");
+print("ALL THREE COMBINED ANALYSES COMPLETED");
+print("==============================================");
+
