@@ -1,0 +1,17 @@
+
+[
+  {
+    "$group": {
+      "_id": null,
+      "EmployeeCount_values": {
+        "$addToSet": "$EmployeeCount"
+      },
+      "Over18_values": {
+        "$addToSet": "$Over18"
+      },
+      "StandardHours_values": {
+        "$addToSet": "$StandardHours"
+      }
+    }
+  }
+]
