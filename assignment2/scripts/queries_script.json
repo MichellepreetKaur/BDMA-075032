@@ -2,11 +2,6 @@
 const emp = db.getSiblingDB("sample_mflix")
               .getCollection("cleaned_employees");
 
-
-// ======================================================
-// HR EMPLOYEE SATISFACTION AND ATTRITION ANALYSIS
-// ======================================================
-
 function showAnalysis(title, pipeline) {
     print("\n");
     print("==================================================");
@@ -35,8 +30,8 @@ showAnalysis("QUERY 1: OVERALL EMPLOYEE ATTRITION", [
             totalEmployees: { $sum: "$employees" },
             categories: {
                 $push: {
-                    status: "$_id",
-                    count: "$employees"
+                    attritionStatus: "$_id",
+                    employeeCount: "$employees"
                 }
             }
         }
@@ -45,19 +40,14 @@ showAnalysis("QUERY 1: OVERALL EMPLOYEE ATTRITION", [
     {
         $project: {
             _id: 0,
-            status: "$categories.status",
+            attritionStatus: "$categories.attritionStatus",
             totalEmployees: 1,
-            employees: "$categories.count",
+            employees: "$categories.employeeCount",
             percentage: {
                 $round: [
                     {
                         $multiply: [
-                            {
-                                $divide: [
-                                    "$categories.count",
-                                    "$totalEmployees"
-                                ]
-                            },
+                            { $divide: ["$categories.employeeCount", "$totalEmployees"] },
                             100
                         ]
                     },
@@ -80,10 +70,7 @@ showAnalysis("QUERY 2: JOB SATISFACTION VS ATTRITION", [
             totalEmployees: { $sum: 1 },
             employeesLeft: {
                 $sum: {
-                    $cond: [
-                        { $eq: ["$Attrition", "Yes"] },
-                        1, 0
-                    ]
+                    $cond: [{ $eq: ["$Attrition", "Yes"] }, 1, 0]
                 }
             }
         }
@@ -91,41 +78,33 @@ showAnalysis("QUERY 2: JOB SATISFACTION VS ATTRITION", [
     {
         $project: {
             _id: 0,
-            satisfactionScore: "$_id",
+            jobSatisfactionLevel: "$_id",
             totalEmployees: 1,
             employeesLeft: 1,
             attritionRate: {
                 $round: [
-                    {
-                        $multiply: [
-                            { $divide: ["$employeesLeft", "$totalEmployees"] },
-                            100
-                        ]
-                    },
+                    { $multiply: [{ $divide: ["$employeesLeft", "$totalEmployees"] }, 100] },
                     2
                 ]
             }
         }
     },
-    { $sort: { satisfactionScore: 1 } }
+    { $sort: { jobSatisfactionLevel: 1 } }
 ]);
 
 
 // ======================================================
-// QUERY 3: ENVIRONMENT SATISFACTION VS ATTRITION
+// QUERY 3: WORK ENVIRONMENT SATISFACTION VS ATTRITION
 // ======================================================
 
-showAnalysis("QUERY 3: ENVIRONMENT SATISFACTION VS ATTRITION", [
+showAnalysis("QUERY 3: WORK ENVIRONMENT SATISFACTION VS ATTRITION", [
     {
         $group: {
             _id: "$EnvironmentSatisfaction",
             totalEmployees: { $sum: 1 },
             employeesLeft: {
                 $sum: {
-                    $cond: [
-                        { $eq: ["$Attrition", "Yes"] },
-                        1, 0
-                    ]
+                    $cond: [{ $eq: ["$Attrition", "Yes"] }, 1, 0]
                 }
             }
         }
@@ -133,23 +112,18 @@ showAnalysis("QUERY 3: ENVIRONMENT SATISFACTION VS ATTRITION", [
     {
         $project: {
             _id: 0,
-            satisfactionScore: "$_id",
+            environmentSatisfactionLevel: "$_id",
             totalEmployees: 1,
             employeesLeft: 1,
             attritionRate: {
                 $round: [
-                    {
-                        $multiply: [
-                            { $divide: ["$employeesLeft", "$totalEmployees"] },
-                            100
-                        ]
-                    },
+                    { $multiply: [{ $divide: ["$employeesLeft", "$totalEmployees"] }, 100] },
                     2
                 ]
             }
         }
     },
-    { $sort: { satisfactionScore: 1 } }
+    { $sort: { environmentSatisfactionLevel: 1 } }
 ]);
 
 
@@ -164,10 +138,7 @@ showAnalysis("QUERY 4: RELATIONSHIP SATISFACTION VS ATTRITION", [
             totalEmployees: { $sum: 1 },
             employeesLeft: {
                 $sum: {
-                    $cond: [
-                        { $eq: ["$Attrition", "Yes"] },
-                        1, 0
-                    ]
+                    $cond: [{ $eq: ["$Attrition", "Yes"] }, 1, 0]
                 }
             }
         }
@@ -175,23 +146,18 @@ showAnalysis("QUERY 4: RELATIONSHIP SATISFACTION VS ATTRITION", [
     {
         $project: {
             _id: 0,
-            satisfactionScore: "$_id",
+            relationshipSatisfactionLevel: "$_id",
             totalEmployees: 1,
             employeesLeft: 1,
             attritionRate: {
                 $round: [
-                    {
-                        $multiply: [
-                            { $divide: ["$employeesLeft", "$totalEmployees"] },
-                            100
-                        ]
-                    },
+                    { $multiply: [{ $divide: ["$employeesLeft", "$totalEmployees"] }, 100] },
                     2
                 ]
             }
         }
     },
-    { $sort: { satisfactionScore: 1 } }
+    { $sort: { relationshipSatisfactionLevel: 1 } }
 ]);
 
 
@@ -206,10 +172,7 @@ showAnalysis("QUERY 5: WORK-LIFE BALANCE VS ATTRITION", [
             totalEmployees: { $sum: 1 },
             employeesLeft: {
                 $sum: {
-                    $cond: [
-                        { $eq: ["$Attrition", "Yes"] },
-                        1, 0
-                    ]
+                    $cond: [{ $eq: ["$Attrition", "Yes"] }, 1, 0]
                 }
             }
         }
@@ -217,23 +180,18 @@ showAnalysis("QUERY 5: WORK-LIFE BALANCE VS ATTRITION", [
     {
         $project: {
             _id: 0,
-            satisfactionScore: "$_id",
+            workLifeBalanceLevel: "$_id",
             totalEmployees: 1,
             employeesLeft: 1,
             attritionRate: {
                 $round: [
-                    {
-                        $multiply: [
-                            { $divide: ["$employeesLeft", "$totalEmployees"] },
-                            100
-                        ]
-                    },
+                    { $multiply: [{ $divide: ["$employeesLeft", "$totalEmployees"] }, 100] },
                     2
                 ]
             }
         }
     },
-    { $sort: { satisfactionScore: 1 } }
+    { $sort: { workLifeBalanceLevel: 1 } }
 ]);
 
 
@@ -248,10 +206,7 @@ showAnalysis("QUERY 6: JOB INVOLVEMENT VS ATTRITION", [
             totalEmployees: { $sum: 1 },
             employeesLeft: {
                 $sum: {
-                    $cond: [
-                        { $eq: ["$Attrition", "Yes"] },
-                        1, 0
-                    ]
+                    $cond: [{ $eq: ["$Attrition", "Yes"] }, 1, 0]
                 }
             }
         }
@@ -259,32 +214,26 @@ showAnalysis("QUERY 6: JOB INVOLVEMENT VS ATTRITION", [
     {
         $project: {
             _id: 0,
-            involvementScore: "$_id",
+            jobInvolvementLevel: "$_id",
             totalEmployees: 1,
             employeesLeft: 1,
             attritionRate: {
                 $round: [
-                    {
-                        $multiply: [
-                            { $divide: ["$employeesLeft", "$totalEmployees"] },
-                            100
-                        ]
-                    },
+                    { $multiply: [{ $divide: ["$employeesLeft", "$totalEmployees"] }, 100] },
                     2
                 ]
             }
         }
     },
-    { $sort: { involvementScore: 1 } }
+    { $sort: { jobInvolvementLevel: 1 } }
 ]);
 
 
 // ======================================================
 // QUERY 7: COMBINED SATISFACTION COMPARISON
-// EMPLOYEES WHO STAYED VS EMPLOYEES WHO LEFT
 // ======================================================
 
-showAnalysis("QUERY 7: COMBINED SATISFACTION COMPARISON", [
+showAnalysis("QUERY 7: SATISFACTION COMPARISON - STAYED VS LEFT", [
     {
         $group: {
             _id: "$Attrition",
@@ -302,18 +251,10 @@ showAnalysis("QUERY 7: COMBINED SATISFACTION COMPARISON", [
             attritionStatus: "$_id",
             totalEmployees: 1,
             avgJobSatisfaction: { $round: ["$avgJobSatisfaction", 2] },
-            avgEnvironmentSatisfaction: {
-                $round: ["$avgEnvironmentSatisfaction", 2]
-            },
-            avgRelationshipSatisfaction: {
-                $round: ["$avgRelationshipSatisfaction", 2]
-            },
-            avgWorkLifeBalance: {
-                $round: ["$avgWorkLifeBalance", 2]
-            },
-            avgJobInvolvement: {
-                $round: ["$avgJobInvolvement", 2]
-            }
+            avgEnvironmentSatisfaction: { $round: ["$avgEnvironmentSatisfaction", 2] },
+            avgRelationshipSatisfaction: { $round: ["$avgRelationshipSatisfaction", 2] },
+            avgWorkLifeBalance: { $round: ["$avgWorkLifeBalance", 2] },
+            avgJobInvolvement: { $round: ["$avgJobInvolvement", 2] }
         }
     },
     { $sort: { attritionStatus: 1 } }
@@ -324,23 +265,18 @@ showAnalysis("QUERY 7: COMBINED SATISFACTION COMPARISON", [
 // QUERY 8: DEPARTMENT-WISE ATTRITION AND SATISFACTION
 // ======================================================
 
-showAnalysis("QUERY 8: DEPARTMENT-WISE ANALYSIS", [
+showAnalysis("QUERY 8: DEPARTMENT-WISE ATTRITION AND SATISFACTION", [
     {
         $group: {
             _id: "$Department",
             totalEmployees: { $sum: 1 },
             employeesLeft: {
                 $sum: {
-                    $cond: [
-                        { $eq: ["$Attrition", "Yes"] },
-                        1, 0
-                    ]
+                    $cond: [{ $eq: ["$Attrition", "Yes"] }, 1, 0]
                 }
             },
             avgJobSatisfaction: { $avg: "$JobSatisfaction" },
-            avgEnvironmentSatisfaction: {
-                $avg: "$EnvironmentSatisfaction"
-            }
+            avgEnvironmentSatisfaction: { $avg: "$EnvironmentSatisfaction" }
         }
     },
     {
@@ -351,21 +287,12 @@ showAnalysis("QUERY 8: DEPARTMENT-WISE ANALYSIS", [
             employeesLeft: 1,
             attritionRate: {
                 $round: [
-                    {
-                        $multiply: [
-                            { $divide: ["$employeesLeft", "$totalEmployees"] },
-                            100
-                        ]
-                    },
+                    { $multiply: [{ $divide: ["$employeesLeft", "$totalEmployees"] }, 100] },
                     2
                 ]
             },
-            avgJobSatisfaction: {
-                $round: ["$avgJobSatisfaction", 2]
-            },
-            avgEnvironmentSatisfaction: {
-                $round: ["$avgEnvironmentSatisfaction", 2]
-            }
+            avgJobSatisfaction: { $round: ["$avgJobSatisfaction", 2] },
+            avgEnvironmentSatisfaction: { $round: ["$avgEnvironmentSatisfaction", 2] }
         }
     },
     { $sort: { attritionRate: -1 } }
@@ -376,20 +303,17 @@ showAnalysis("QUERY 8: DEPARTMENT-WISE ANALYSIS", [
 // QUERY 9: OVERTIME AND JOB SATISFACTION VS ATTRITION
 // ======================================================
 
-showAnalysis("QUERY 9: OVERTIME AND JOB SATISFACTION", [
+showAnalysis("QUERY 9: OVERTIME AND JOB SATISFACTION VS ATTRITION", [
     {
         $group: {
             _id: {
-                overtime: "$OverTime",
-                satisfaction: "$JobSatisfaction"
+                overtimeStatus: "$OverTime",
+                jobSatisfactionLevel: "$JobSatisfaction"
             },
             totalEmployees: { $sum: 1 },
             employeesLeft: {
                 $sum: {
-                    $cond: [
-                        { $eq: ["$Attrition", "Yes"] },
-                        1, 0
-                    ]
+                    $cond: [{ $eq: ["$Attrition", "Yes"] }, 1, 0]
                 }
             }
         }
@@ -397,24 +321,19 @@ showAnalysis("QUERY 9: OVERTIME AND JOB SATISFACTION", [
     {
         $project: {
             _id: 0,
-            overtime: "$_id.overtime",
-            jobSatisfaction: "$_id.satisfaction",
+            overtimeStatus: "$_id.overtimeStatus",
+            jobSatisfactionLevel: "$_id.jobSatisfactionLevel",
             totalEmployees: 1,
             employeesLeft: 1,
             attritionRate: {
                 $round: [
-                    {
-                        $multiply: [
-                            { $divide: ["$employeesLeft", "$totalEmployees"] },
-                            100
-                        ]
-                    },
+                    { $multiply: [{ $divide: ["$employeesLeft", "$totalEmployees"] }, 100] },
                     2
                 ]
             }
         }
     },
-    { $sort: { overtime: 1, jobSatisfaction: 1 } }
+    { $sort: { overtimeStatus: 1, jobSatisfactionLevel: 1 } }
 ]);
 
 
@@ -432,10 +351,7 @@ showAnalysis("QUERY 10: PROMOTION HISTORY VS ATTRITION", [
                 totalEmployees: { $sum: 1 },
                 employeesLeft: {
                     $sum: {
-                        $cond: [
-                            { $eq: ["$Attrition", "Yes"] },
-                            1, 0
-                        ]
+                        $cond: [{ $eq: ["$Attrition", "Yes"] }, 1, 0]
                     }
                 },
                 avgJobSatisfaction: { $avg: "$JobSatisfaction" }
@@ -450,22 +366,21 @@ showAnalysis("QUERY 10: PROMOTION HISTORY VS ATTRITION", [
             employeesLeft: 1,
             attritionRate: {
                 $round: [
-                    {
-                        $multiply: [
-                            { $divide: ["$employeesLeft", "$totalEmployees"] },
-                            100
-                        ]
-                    },
+                    { $multiply: [{ $divide: ["$employeesLeft", "$totalEmployees"] }, 100] },
                     2
                 ]
             },
-            avgJobSatisfaction: {
-                $round: ["$avgJobSatisfaction", 2]
-            }
+            avgJobSatisfaction: { $round: ["$avgJobSatisfaction", 2] }
         }
     }
 ]);
 
-print("\n==============================================");
-print("ALL 10 ANALYSES COMPLETED");
+
+// ======================================================
+// FINAL COMPLETION MESSAGE
+// ======================================================
+
+print("\n");
+print("==============================================");
+print("ALL 10 BUSINESS ANALYSES COMPLETED SUCCESSFULLY");
 print("==============================================");
