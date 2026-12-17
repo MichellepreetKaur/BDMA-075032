@@ -1,0 +1,12 @@
+{
+  "_id": null,
+  "EmployeeCount_values": [
+    1
+  ],
+  "Over18_values": [
+    "Y"
+  ],
+  "StandardHours_values": [
+    80
+  ]
+}
