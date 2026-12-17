@@ -13,29 +13,266 @@ QUERY 1: OVERALL EMPLOYEE ATTRITION (Establish the percentage of employees leavi
   }
 
 QUERY 2: JOB SATISFACTION VS ATTRITION(Does low job satisfaction correspond to higher attrition?)
-{
+ {
     totalEmployees: 289,
     employeesLeft: 66,
-    satisfactionScore: 1,
+    jobSatisfactionLevel: 1,
     attritionRate: 22.84
   },
   {
     totalEmployees: 280,
     employeesLeft: 46,
-    satisfactionScore: 2,
+    jobSatisfactionLevel: 2,
     attritionRate: 16.43
   },
   {
     totalEmployees: 442,
     employeesLeft: 73,
-    satisfactionScore: 3,
+    jobSatisfactionLevel: 3,
     attritionRate: 16.52
   },
   {
     totalEmployees: 459,
     employeesLeft: 52,
-    satisfactionScore: 4,
+    jobSatisfactionLevel: 4,
     attritionRate: 11.33
   }
 
 QUERY 3: ENVIRONMENT SATISFACTION VS ATTRITION(Does the work environment influence retention?)
+
+{
+    totalEmployees: 284,
+    employeesLeft: 72,
+    environmentSatisfactionLevel: 1,
+    attritionRate: 25.35
+  },
+  {
+    totalEmployees: 287,
+    employeesLeft: 43,
+    environmentSatisfactionLevel: 2,
+    attritionRate: 14.98
+  },
+  {
+    totalEmployees: 453,
+    employeesLeft: 62,
+    environmentSatisfactionLevel: 3,
+    attritionRate: 13.69
+  },
+  {
+    totalEmployees: 446,
+    employeesLeft: 60,
+    environmentSatisfactionLevel: 4,
+    attritionRate: 13.45
+  }
+
+QUERY 4: RELATIONSHIP SATISFACTION VS ATTRITION(Are workplace relationships associated with attrition?)
+{
+    totalEmployees: 276,
+    employeesLeft: 57,
+    relationshipSatisfactionLevel: 1,
+    attritionRate: 20.65
+  },
+  {
+    totalEmployees: 303,
+    employeesLeft: 45,
+    relationshipSatisfactionLevel: 2,
+    attritionRate: 14.85
+  },
+  {
+    totalEmployees: 459,
+    employeesLeft: 71,
+    relationshipSatisfactionLevel: 3,
+    attritionRate: 15.47
+  },
+  {
+    totalEmployees: 432,
+    employeesLeft: 64,
+    relationshipSatisfactionLevel: 4,
+    attritionRate: 14.81
+  }
+
+QUERY 5: WORK-LIFE BALANCE VS ATTRITION(Are employees with poor work-life balance more likely to leave?)
+{
+    totalEmployees: 80,
+    employeesLeft: 25,
+    workLifeBalanceLevel: 1,
+    attritionRate: 31.25
+  },
+  {
+    totalEmployees: 344,
+    employeesLeft: 58,
+    workLifeBalanceLevel: 2,
+    attritionRate: 16.86
+  },
+  {
+    totalEmployees: 893,
+    employeesLeft: 127,
+    workLifeBalanceLevel: 3,
+    attritionRate: 14.22
+  },
+  {
+    totalEmployees: 153,
+    employeesLeft: 27,
+    workLifeBalanceLevel: 4,
+    attritionRate: 17.65
+  }
+]
+QUERY 6: JOB INVOLVEMENT VS ATTRITION(Does lower involvement correspond to higher attrition?)
+ {
+    totalEmployees: 83,
+    employeesLeft: 28,
+    jobInvolvementLevel: 1,
+    attritionRate: 33.73
+  },
+  {
+    totalEmployees: 375,
+    employeesLeft: 71,
+    jobInvolvementLevel: 2,
+    attritionRate: 18.93
+  },
+  {
+    totalEmployees: 868,
+    employeesLeft: 125,
+    jobInvolvementLevel: 3,
+    attritionRate: 14.4
+  },
+  {
+    totalEmployees: 144,
+    employeesLeft: 13,
+    jobInvolvementLevel: 4,
+    attritionRate: 9.03
+  }
+
+QUERY 7: SATISFACTION COMPARISON - STAYED VS LEFT(How do satisfaction dimensions differ between employees who stay and leave?)
+{
+    totalEmployees: 1233,
+    attritionStatus: 'No',
+    avgJobSatisfaction: 2.78,
+    avgEnvironmentSatisfaction: 2.77,
+    avgRelationshipSatisfaction: 2.73,
+    avgWorkLifeBalance: 2.78,
+    avgJobInvolvement: 2.77
+  },
+  {
+    totalEmployees: 237,
+    attritionStatus: 'Yes',
+    avgJobSatisfaction: 2.47,
+    avgEnvironmentSatisfaction: 2.46,
+    avgRelationshipSatisfaction: 2.6,
+    avgWorkLifeBalance: 2.66,
+    avgJobInvolvement: 2.52
+  }
+
+QUERY 8: DEPARTMENT-WISE ATTRITION AND SATISFACTION(Which departments have lower satisfaction and higher attrition?)
+ {
+    totalEmployees: 446,
+    employeesLeft: 92,
+    department: 'Sales',
+    attritionRate: 20.63,
+    avgJobSatisfaction: 2.75,
+    avgEnvironmentSatisfaction: 2.68
+  },
+  {
+    totalEmployees: 63,
+    employeesLeft: 12,
+    department: 'Human Resources',
+    attritionRate: 19.05,
+    avgJobSatisfaction: 2.6,
+    avgEnvironmentSatisfaction: 2.68
+  },
+  {
+    totalEmployees: 961,
+    employeesLeft: 133,
+    department: 'Research & Development',
+    attritionRate: 13.84,
+    avgJobSatisfaction: 2.73,
+    avgEnvironmentSatisfaction: 2.74
+  }
+]
+QUERY 9: OVERTIME AND JOB SATISFACTION VS ATTRITION(Does overtime coincide with higher attrition, particularly among less satisfied employees?)
+{
+    totalEmployees: 205,
+    employeesLeft: 36,
+    overtimeStatus: 'No',
+    jobSatisfactionLevel: 1,
+    attritionRate: 17.56
+  },
+  {
+    totalEmployees: 211,
+    employeesLeft: 20,
+    overtimeStatus: 'No',
+    jobSatisfactionLevel: 2,
+    attritionRate: 9.48
+  },
+  {
+    totalEmployees: 321,
+    employeesLeft: 32,
+    overtimeStatus: 'No',
+    jobSatisfactionLevel: 3,
+    attritionRate: 9.97
+  },
+  {
+    totalEmployees: 317,
+    employeesLeft: 22,
+    overtimeStatus: 'No',
+    jobSatisfactionLevel: 4,
+    attritionRate: 6.94
+  },
+  {
+    totalEmployees: 84,
+    employeesLeft: 30,
+    overtimeStatus: 'Yes',
+    jobSatisfactionLevel: 1,
+    attritionRate: 35.71
+  },
+  {
+    totalEmployees: 69,
+    employeesLeft: 26,
+    overtimeStatus: 'Yes',
+    jobSatisfactionLevel: 2,
+    attritionRate: 37.68
+  },
+  {
+    totalEmployees: 121,
+    employeesLeft: 41,
+    overtimeStatus: 'Yes',
+    jobSatisfactionLevel: 3,
+    attritionRate: 33.88
+  },
+  {
+    totalEmployees: 142,
+    employeesLeft: 30,
+    overtimeStatus: 'Yes',
+    jobSatisfactionLevel: 4,
+    attritionRate: 21.13
+  }
+QUERY 10: PROMOTION HISTORY VS ATTRITION(Are employees waiting longer for promotions more likely to leave?)
+{
+    totalEmployees: 938,
+    employeesLeft: 159,
+    promotionInterval: 0,
+    attritionRate: 16.95,
+    avgJobSatisfaction: 2.71
+  },
+  {
+    totalEmployees: 272,
+    employeesLeft: 41,
+    promotionInterval: 2,
+    attritionRate: 15.07,
+    avgJobSatisfaction: 2.87
+  },
+  {
+    totalEmployees: 188,
+    employeesLeft: 28,
+    promotionInterval: 5,
+    attritionRate: 14.89,
+    avgJobSatisfaction: 2.64
+  },
+  {
+    totalEmployees: 72,
+    employeesLeft: 9,
+    promotionInterval: 10,
+    attritionRate: 12.5,
+    avgJobSatisfaction: 2.64
+  }
+]
