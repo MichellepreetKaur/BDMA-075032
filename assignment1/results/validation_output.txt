@@ -1,0 +1,81 @@
+URBANSHELF RETAIL — DATA CLEANING LOG (DATE CONVERSION)
+Database: sample_mflix
+Run Timestamp (UTC): 2026-12-17T15:42:03.531Z
+=================================================================
+[CLEAN] customers.joined_date | Non-Date before: 10 | Converted: 10 | Skipped: 0 | Non-Date after: 0
+[CLEAN] products.created_at | Non-Date before: 12 | Converted: 12 | Skipped: 0 | Non-Date after: 0
+[CLEAN] orders.order_date | Non-Date before: 18 | Converted: 18 | Skipped: 0 | Non-Date after: 0
+=================================================================
+CLEANING COMPLETE
+=================================================================
+
+
+=================================================================
+URBANSHELF RETAIL — DATA VALIDATION LOG (15 CHECKS)
+Database: sample_mflix
+Audit Timestamp (UTC): 2026-12-17T15:43:51.094Z
+=================================================================
+
+[PASS] V1.1 — Expected collection document counts
+  Expected: customers=10, products=12, orders=18 (total=40)
+  Actual:   customers=10, products=12, orders=18 (total=40)
+
+[PASS] V1.2 — All documents labeled data_source = 'synthetic'
+  Expected: 0 unlabeled
+  Actual:   0 issues
+
+[PASS] V2.1 — No duplicate customer emails, phones, or product SKUs
+  Expected: 0 duplicate groups
+  Actual:   emails=0, phones=0, skus=0
+
+[PASS] V3.1 — No missing/null/empty required fields (excluding nullable coupon_code)
+  Expected: 0 issues
+  Actual:   0 issues
+
+[PASS] V4.1 — Date fields stored as native BSON Date objects
+  Expected: 0 non-Date fields
+  Actual:   0 issues
+
+[PASS] V4.2 — Numeric, boolean, and array fields hold proper BSON types
+  Expected: 0 type mismatches
+  Actual:   0 issues
+
+[PASS] V5.1 — Synthetic email (@example.com) & phone (+91-90000-001XX) format
+  Expected: 0 violations
+  Actual:   0 issues
+
+[PASS] V5.2 — Product ranges (unit_price > cost_price > 0, stock >= 0, rating 0-5)
+  Expected: 0 violations
+  Actual:   0 issues
+
+[PASS] V5.3 — Catalog balance: 4 categories x 3 products
+  Expected: 4 categories x 3 products
+  Actual:   Apparel:3, Electronics:3, Groceries:3, Home & Kitchen:3
+
+[PASS] V5.4 — Order coverage (Sep-Dec 2026, 6 cities, 4 statuses, 4 payment methods)
+  Expected: 0 out-of-window; cities=6, statuses=4, payments=4
+  Actual:   outOfWindow=0; cities=6 [Bengaluru, Chennai, Delhi, Hyderabad, Mumbai, Pune]; statuses=4 [Cancelled, Delivered, Processing, Shipped]; payments=4 [Card, Cash, NetBanking, UPI]
+
+[PASS] V6.1 — Order line_total, subtotal, and total_amount math
+  Expected: 0 mismatches
+  Actual:   0 issues
+
+[PASS] V6.2 — Shipping fee rule (INR 99 if Online & subtotal < 1,500; else 0)
+  Expected: 0 mismatches
+  Actual:   0 issues
+
+[PASS] V6.3 — Coupon eligibility, discount amount, and INR 500 cap
+  Expected: 0 mismatches
+  Actual:   0 issues
+
+[PASS] V7.1 — Referential integrity (customer_id & items[].product_id)
+  Expected: 0 orphan customer refs, 0 orphan product refs
+  Actual:   orphanCustomers=0, orphanProducts=0
+
+[PASS] V7.2 — Intentional edge cases (C110=0 orders; P203 inactive/0/0; P202 & P206 <15)
+  Expected: All 4 edge cases verified
+  Actual:   C110_orders=0, P203_active=false, P203_stock=0, P203_orders=0, P202_stock=8, P206_stock=11
+
+=================================================================
+VALIDATION SUMMARY: 15/15 CHECKS PASSED | 0 FAILED
+=================================================================
