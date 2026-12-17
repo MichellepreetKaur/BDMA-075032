@@ -1,4 +1,4 @@
-{
+
 const emp = db.getSiblingDB("sample_mflix")
               .getCollection("cleaned_employees");
 
