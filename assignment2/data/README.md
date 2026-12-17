@@ -1,57 +1,57 @@
-1. DATA
+# Data – HR Employee Attrition Analysis
 
-This folder contains the original HR Employee Attrition dataset and the cleaned dataset used for analysis.
+## 1. Dataset Overview
 
-Dataset Used
+The project uses the **HR Employee Attrition dataset** (`WA_Fn-UseC_-HR-Employee-Attrition.csv`) to analyse employee attrition and identify workplace factors associated with employees leaving an organisation.
 
-File: WA_Fn-UseC_-HR-Employee-Attrition.csv
+| Dataset Details | Description |
+|---|---|
+| Dataset | HR Employee Attrition |
+| Original file | `WA_Fn-UseC_-HR-Employee-Attrition.csv` |
+| Total records | 1,470 employees |
+| Original attributes | 35 columns |
+| Database | `sample_mflix` |
+| Raw collection | `raw_employees` |
+| Cleaned collection | `cleaned_employees` |
 
-Total Records: 1,470 employees
+Each row represents one employee and contains information about their demographics, job role, department, work experience, compensation, satisfaction levels, workplace conditions and attrition status.
 
-Original Attributes: 35 columns
+## 2. Data Categories
 
-Database: MongoDB
+The dataset contains the following major categories:
 
-Database Name: sample_mflix
+- **Demographics:** Age, Gender, MaritalStatus, Education and EducationField.
+- **Work Details:** Department, JobRole, JobLevel, BusinessTravel and DistanceFromHome.
+- **Experience and Tenure:** TotalWorkingYears, YearsAtCompany, YearsInCurrentRole, YearsSinceLastPromotion and YearsWithCurrManager.
+- **Compensation:** DailyRate, HourlyRate, MonthlyIncome, MonthlyRate, PercentSalaryHike and StockOptionLevel.
+- **Workplace Experience:** JobSatisfaction, EnvironmentSatisfaction, RelationshipSatisfaction, JobInvolvement, WorkLifeBalance and OverTime.
+- **Performance and Training:** PerformanceRating and TrainingTimesLastYear.
+- **Outcome:** Attrition, indicating whether an employee stayed (`No`) or left (`Yes`).
 
-Each row represents one employee and contains information relating to demographics, job role, department, work experience, compensation, employee satisfaction, workplace conditions and attrition status.
+## 3. Data Import and Cleaning
 
-Data Import and Preparation
+The original CSV file was imported into MongoDB Compass and stored in the `raw_employees` collection.
 
-The original CSV dataset was imported into MongoDB Compass and stored in a collection named raw_employees.
+The following preparation steps were performed:
 
-The collection was checked to confirm that it contained all 1,470 employee records.
+1. Verified that the collection contained 1,470 employee records.
+2. Checked for duplicate `EmployeeNumber` values; no duplicates were identified.
+3. Performed missing-value checks on the inspected fields.
+4. Identified three constant columns that did not provide meaningful variation:
+   - `EmployeeCount`
+   - `Over18`
+   - `StandardHours`
+5. Used the MongoDB aggregation `$project` stage to exclude these redundant columns.
+6. Used `$out` to save the transformed records into a separate collection named `cleaned_employees`.
 
-Data quality checks were performed:
+The original collection was preserved to maintain the source data.
 
-Duplicate EmployeeNumber values were checked; no duplicates were identified.
+## 4. Final Data Used
 
-Missing-value checks were performed on the inspected fields.
+All subsequent analysis was performed using:
 
-Three constant and redundant attributes were identified:
+`sample_mflix.cleaned_employees`
 
-EmployeeCount
+The cleaned collection retained the relevant employee attributes required to investigate attrition patterns across satisfaction, involvement, work-life balance, department, overtime and other workplace factors.
 
-Over18
-
-StandardHours
-
-These columns were removed using a MongoDB aggregation pipeline with the $project stage.
-
-The cleaned output was saved into a separate collection named cleaned_employees using $out.
-
-The original raw_employees collection was preserved, ensuring that the source data remained unchanged. All subsequent analysis was performed using sample_mflix.cleaned_employees.
-
-Main Categories of Data
-
-Demographics: Age, Gender, MaritalStatus, Education and EducationField.
-
-Work Details: Department, JobRole, JobLevel, BusinessTravel and DistanceFromHome.
-
-Experience and Tenure: TotalWorkingYears, YearsAtCompany, YearsInCurrentRole and YearsSinceLastPromotion.
-
-Compensation: MonthlyIncome, DailyRate, HourlyRate, PercentSalaryHike and StockOptionLevel.
-
-Workplace Experience: JobSatisfaction, EnvironmentSatisfaction, RelationshipSatisfaction, JobInvolvement, WorkLifeBalance and OverTime.
-
-Outcome: Attrition, indicating whether an employee stayed (No) or left (Yes).
+**Note:** The cleaning process focused on removing constant columns. No employee records were removed as part of the documented cleaning process.
